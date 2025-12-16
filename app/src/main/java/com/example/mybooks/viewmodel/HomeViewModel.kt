@@ -3,11 +3,21 @@ package com.example.mybooks.viewmodel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.example.mybooks.entity.BookEntity
+import com.example.mybooks.repository.BookRepository
 
 class HomeViewModel : ViewModel() {
 
-    private val _text = MutableLiveData<String>().apply {
-        value = "This is home Fragment"
+    private val repository = BookRepository
+    private val _books = MutableLiveData<List<BookEntity>>()
+
+    val books: LiveData<List<BookEntity>> = _books
+
+    fun fetchAllBooks() {
+        _books.value = repository.allBooks
     }
-    val text: LiveData<String> = _text
+
+    fun toggleFavoriteStatus(bookId: Int) {
+        repository.toggleFavoriteStatus(bookId)
+    }
 }
