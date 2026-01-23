@@ -20,5 +20,8 @@
     <!-- Button descriptions -->
     <string name="button_remove_book">Remover livro</string>
     <string name="desc_book_image">Imagem de livros</string>
+    <string name="book_title">Título do Livro</string>
+    <string name="genre">Gênero</string>
+    <string name="author">Autor</string>
 
 </resources>
