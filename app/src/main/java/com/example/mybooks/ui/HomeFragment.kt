@@ -36,6 +36,8 @@ class HomeFragment : Fragment() {
         //Adiciona o adapter ao recyclerview - Faz a ligação entre o adapter e a recyclerView
         binding.recyclerviewBooks.adapter = adapter
 
+        observe()
+
         return binding.root
     }
 
