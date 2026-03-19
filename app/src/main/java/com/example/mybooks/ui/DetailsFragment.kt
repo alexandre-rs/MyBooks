@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.example.mybooks.R
 import com.example.mybooks.databinding.FragmentDetailsBinding
+import com.example.mybooks.helper.BookConstants
 import com.example.mybooks.viewmodel.DetailsViewModel
 
 class DetailsFragment : Fragment() {
@@ -16,6 +17,7 @@ class DetailsFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: DetailsViewModel by viewModels()
+    private var bookId = 0
 
 
     override fun onCreateView(
@@ -23,8 +25,28 @@ class DetailsFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentDetailsBinding.inflate(inflater, container, false)
-
+        bookId = arguments?.getInt(BookConstants.KEY.BOOK_ID) ?: 0
+        viewModel.getBook(bookId)
+        setListners()
+        setObservers()
         return binding.root
+    }
+
+    private fun setListners() {
+        binding.imageviewBack.setOnClickListener {
+            requireActivity().supportFragmentManager.popBackStack()
+        }
+    }
+
+    private fun setObservers() {
+        viewModel.book.observe(viewLifecycleOwner) {
+            if (it != null) {
+                binding.textviewTitle.text = it.title
+                binding.textviewAuthorValue.text = it.author
+                binding.textviewGenreValue.text = it.genre
+                binding.checkboxFavorite.isChecked = it.favorite
+            }
+        }
     }
 
     override fun onDestroyView() {

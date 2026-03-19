@@ -14,7 +14,7 @@ class BookAdapter : RecyclerView.Adapter<BookViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BookViewHolder {
         val view = ItemBookBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return BookViewHolder(view)
+        return BookViewHolder(view, bookListener)
     }
 
     override fun onBindViewHolder(holder: BookViewHolder, position: Int) {
@@ -30,7 +30,7 @@ class BookAdapter : RecyclerView.Adapter<BookViewHolder>() {
         notifyDataSetChanged()
     }
 
-    fun attachListener(bookListener: BookListener) {
-        this.bookListener = bookListener
+    fun attachListener(listener: BookListener) {
+        bookListener = listener
     }
 }
