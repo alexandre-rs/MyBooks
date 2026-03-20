@@ -56,7 +56,8 @@ class HomeFragment : Fragment() {
             }
 
             override fun onFavorite(id: Int) {
-                TODO("Not yet implemented")
+                viewModel.toggleFavoriteStatus(id)
+                viewModel.fetchAllBooks()
             }
 
         })

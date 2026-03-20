@@ -36,6 +36,11 @@ class DetailsFragment : Fragment() {
         binding.imageviewBack.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
         }
+        binding.checkboxFavorite.setOnClickListener { handleFavorite() }
+    }
+
+    private fun handleFavorite() {
+        viewModel.toggleFavoriteStatus(bookId)
     }
 
     private fun setObservers() {

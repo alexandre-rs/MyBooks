@@ -13,6 +13,7 @@ class BookViewHolder(private val item: ItemBookBinding, private val listener: Bo
         item.textviewGenre.text = book.genre
         item.textviewAuthor.text = book.author
         item.textviewTitle.setOnClickListener { listener.onClick(book.id) }
+        item.imageviewFavorite.setOnClickListener { listener.onFavorite(book.id) }
         setGenreBackground(book.genre)
         updateFavoriteIcon(book.favorite)
     }
