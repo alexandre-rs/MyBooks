@@ -6,6 +6,8 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import com.example.mybooks.R
 import com.example.mybooks.databinding.FragmentDetailsBinding
 import com.example.mybooks.helper.BookConstants
@@ -36,11 +38,26 @@ class DetailsFragment : Fragment() {
         binding.imageviewBack.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
         }
+        binding.buttonDelete.setOnClickListener { handleRemove() }
         binding.checkboxFavorite.setOnClickListener { handleFavorite() }
     }
 
     private fun handleFavorite() {
         viewModel.toggleFavoriteStatus(bookId)
+    }
+
+    private fun handleRemove() {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setMessage(R.string.dialog_message_delete_item)
+            .setPositiveButton(R.string.dialog_positive_button_yes) { dialog, _ ->
+                viewModel.deleteBook(bookId)
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.dialog_negative_button_no) { dialog, _ -> dialog.dismiss() }
+            .create()
+            .show()
+
+
     }
 
     private fun setObservers() {
@@ -51,6 +68,16 @@ class DetailsFragment : Fragment() {
                 binding.textviewGenreValue.text = it.genre
                 binding.checkboxFavorite.isChecked = it.favorite
                 setGenreBackground(it.genre)
+            }
+        }
+        viewModel.bookDeleted.observe(viewLifecycleOwner) {
+            if (it) {
+                Toast.makeText(
+                    requireContext(),
+                    R.string.msg_removed_successfully,
+                    Toast.LENGTH_SHORT
+                ).show()
+                requireActivity().supportFragmentManager.popBackStack()
             }
         }
     }

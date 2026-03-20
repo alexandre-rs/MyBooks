@@ -18,6 +18,10 @@ class DetailsViewModel : ViewModel() {
         _book.value = repository.getBookById(bookId)
     }
 
+    fun deleteBook(bookId: Int) {
+        _bookDeleted.value = repository.deleteBook(bookId)
+    }
+
     fun toggleFavoriteStatus(bookId: Int) {
         repository.toggleFavoriteStatus(bookId)
     }
