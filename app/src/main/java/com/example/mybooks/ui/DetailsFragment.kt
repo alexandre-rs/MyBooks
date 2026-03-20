@@ -45,7 +45,16 @@ class DetailsFragment : Fragment() {
                 binding.textviewAuthorValue.text = it.author
                 binding.textviewGenreValue.text = it.genre
                 binding.checkboxFavorite.isChecked = it.favorite
+                setGenreBackground(it.genre)
             }
+        }
+    }
+
+    private fun setGenreBackground(genre: String) {
+        when (genre) {
+            "Terror" -> binding.textviewGenreValue.setBackgroundResource(R.drawable.rounded_label_red)
+            "Fantasia" -> binding.textviewGenreValue.setBackgroundResource(R.drawable.rounded_label_fantasy)
+            else -> binding.textviewGenreValue.setBackgroundResource(R.drawable.rounded_label_teal)
         }
     }
 
