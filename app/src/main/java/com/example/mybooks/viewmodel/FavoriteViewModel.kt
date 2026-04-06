@@ -3,11 +3,21 @@ package com.example.mybooks.viewmodel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.example.mybooks.entity.BookEntity
+import com.example.mybooks.repository.BookRepository
 
 class FavoriteViewModel : ViewModel() {
 
-    private val _text = MutableLiveData<String>().apply {
-        value = "This is the favorite Fragment"
+    private val repository = BookRepository
+    private val _books = MutableLiveData<List<BookEntity>>()
+
+    val books: LiveData<List<BookEntity>> = _books
+
+    fun fetchFavoriteBooks() {
+        _books.value = repository.getFavoriteBooks()
     }
-    val text: LiveData<String> = _text
+
+    fun toggleFavoriteStatus(bookId: Int) {
+        repository.toggleFavoriteStatus(bookId)
+    }
 }
