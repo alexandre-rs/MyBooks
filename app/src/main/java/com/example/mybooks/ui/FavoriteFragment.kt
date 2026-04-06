@@ -70,8 +70,19 @@ class FavoriteFragment : Fragment() {
 
     private fun observe() {
         viewModel.books.observe(viewLifecycleOwner) {
-            adapter.updateBooks(it)
+            if (it.isEmpty()) {
+                showNoFavoriteBooksView(true)
+            } else {
+                showNoFavoriteBooksView(false)
+                adapter.updateBooks(it)
+            }
         }
+    }
+
+    private fun showNoFavoriteBooksView(show: Boolean) {
+        binding.recyclerviewBooksFavorite.visibility = if (show) View.GONE else View.VISIBLE
+        binding.textviewNoBooks.visibility = if (show) View.VISIBLE else View.GONE
+        binding.imageviewNoBooks.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {
