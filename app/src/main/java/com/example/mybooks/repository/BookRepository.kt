@@ -10,10 +10,6 @@ import com.example.mybooks.helper.DataBaseConstants
  * A inicialização é preguiçosa (lazy) e thread-safe por padrão.
  */
 class BookRepository private constructor(context: Context) {
-
-    // 'private' para que ninguém fora daqui possa adicionar/remover diretamente
-    private val _books = mutableListOf<BookEntity>()
-
     private var database = BookDataBaseHelper(context)
 
     companion object {
