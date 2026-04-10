@@ -134,7 +134,13 @@ class BookRepository private constructor(context: Context) {
     }
 
     fun deleteBook(id: Int): Boolean {
+        val db = database.readableDatabase
+        val rowsDeleted = db.delete(
+            DataBaseConstants.BOOK.TABLE_NAME,
+            "${DataBaseConstants.BOOK.COLUMNS.ID} = ?",
+            arrayOf(id.toString())
+        )
         // removeIf retorna true se algum elemento foi removido
-        return _books.removeIf { it.id == id }
+        return rowsDeleted > 0
     }
 }
