@@ -1,5 +1,6 @@
 package com.example.mybooks.repository
 
+import android.content.ContentValues
 import android.content.Context
 import com.example.mybooks.entity.BookEntity
 import com.example.mybooks.helper.DataBaseConstants
@@ -116,10 +117,20 @@ class BookRepository private constructor(context: Context) {
     }
 
     fun toggleFavoriteStatus(id: Int) {
-        // O operador ?.let executa o bloco apenas se o livro for encontrado (não nulo)
-        _books.find { it.id == id }?.let { book ->
-            book.favorite = !book.favorite
+        val book = getBookById(id)
+        val newFavoriteStatus = if (book?.favorite ?: false) 0 else 1
+        val db = database.readableDatabase
+        val values = ContentValues().apply {
+            put(DataBaseConstants.BOOK.COLUMNS.FAVORITE, newFavoriteStatus)
         }
+        db.update(
+            DataBaseConstants.BOOK.TABLE_NAME,
+            values,
+            "${DataBaseConstants.BOOK.COLUMNS.ID} = ?",
+            arrayOf(id.toString())
+        )
+        db.close()
+
     }
 
     fun deleteBook(id: Int): Boolean {
