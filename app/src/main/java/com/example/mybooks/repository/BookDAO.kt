@@ -22,7 +22,7 @@ interface BookDAO {
     fun update(book: BookEntity)
 
     @Delete
-    fun delete(book: BookEntity)
+    fun delete(book: BookEntity): Int
 
     @Insert
     fun insert(book: BookEntity)

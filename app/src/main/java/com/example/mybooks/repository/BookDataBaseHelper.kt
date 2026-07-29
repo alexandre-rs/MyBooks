@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.example.mybooks.entity.BookEntity
 import com.example.mybooks.helper.DataBaseConstants
-
+/*
 class BookDataBaseHelper(context: Context) :
     SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
     override fun onCreate(db: SQLiteDatabase) {
@@ -73,3 +73,4 @@ class BookDataBaseHelper(context: Context) :
         """
     }
 }
+ */
